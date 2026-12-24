@@ -7,8 +7,6 @@ category: 前端
 draft: false
 ---
 
-# React
-
 ## React核心语法
 
 学习教程：[30分钟学会React18核心语法-吴悠讲编程](https://www.bilibili.com/zh-Hans/video/BV1pF411m7wV/?spm_id_from=333.1007.top_right_bar_window_history.content.click&vd_source=c08a6d0502d75eab102ad7cc0ce0eae8)
