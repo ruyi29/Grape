@@ -10,6 +10,9 @@ export const ja: Translation = {
 	[Key.archiveGroupCategory]: "カテゴリ別",
 	[Key.archiveGroupTag]: "タグ別",
 	[Key.search]: "検索",
+	[Key.searchLoading]: "検索中…",
+	[Key.searchNoResults]: "検索結果がありません。",
+	[Key.searchUnavailable]: "現在、検索を利用できません。",
 	[Key.clear]: "クリア",
 
 	[Key.friends]: "フレンド",

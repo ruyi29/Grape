@@ -10,6 +10,9 @@ export const vi: Translation = {
 	[Key.archiveGroupCategory]: "Theo danh mục",
 	[Key.archiveGroupTag]: "Theo thẻ",
 	[Key.search]: "Tìm kiếm",
+	[Key.searchLoading]: "Đang tìm kiếm…",
+	[Key.searchNoResults]: "Không tìm thấy kết quả.",
+	[Key.searchUnavailable]: "Hiện không thể tìm kiếm.",
 	[Key.clear]: "Xóa",
 
 	[Key.friends]: "Bạn bè",

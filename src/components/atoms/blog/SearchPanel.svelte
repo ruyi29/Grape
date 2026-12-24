@@ -19,6 +19,8 @@ let {
 	query = $bindable(""),
 	placeholder = "",
 	hideInputOnDesktop = false,
+	statusMessage = "",
+	busy = false,
 	id = "",
 	class: className = "",
 }: {
@@ -26,12 +28,14 @@ let {
 	query?: string;
 	placeholder?: string;
 	hideInputOnDesktop?: boolean;
+	statusMessage?: string;
+	busy?: boolean;
 	id?: string;
 	class?: string;
 } = $props();
 </script>
 
-<div class="m3-blog-searchpanel {className}" {id}>
+<div class="m3-blog-searchpanel {className}" {id} aria-busy={busy}>
 	{#if placeholder}
 		<div
 			class="m3-blog-searchpanel__input"
@@ -50,6 +54,11 @@ let {
 			<span class="m3-blog-searchpanel__excerpt">{@html item.excerpt}</span>
 		</a>
 	{/each}
+	{#if statusMessage}
+		<p class="m3-blog-searchpanel__status" role="status" aria-live="polite">
+			{statusMessage}
+		</p>
+	{/if}
 </div>
 
 <style lang="stylus">
@@ -136,4 +145,10 @@ let {
 		:global(mark)
 			background: transparent
 			color: var(--primary)
+
+	&__status
+		margin: 0
+		padding: 0.75rem
+		font: var(--m3e-type-body-small)
+		color: var(--on-surface-variant)
 </style>

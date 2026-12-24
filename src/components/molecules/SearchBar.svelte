@@ -49,13 +49,10 @@ const handleFocus = (): void => {
 };
 </script>
 
-<div class="hidden lg:block relative w-10 h-10 shrink-0">
+<div id="search-bar" class="hidden lg:block relative w-10 h-10 shrink-0">
     <div
         class="m3-state-layer absolute right-0 top-0 flex items-center overflow-hidden rounded-full transition-all duration-300 h-10 top-app-bar__search-shell
                {expanded ? 'top-app-bar__search-shell--expanded w-48 bg-(--surface-container-high)' : 'w-10 bg-transparent'}"
-        onclick={() => {
-            if (!expanded) expand();
-        }}
     >
         <Icon
             icon="material-symbols:search"
@@ -64,7 +61,18 @@ const handleFocus = (): void => {
                        ? 'ml-3 text-[var(--on-surface-variant)]'
                        : 'mx-auto text-[var(--on-surface)]'}"
         ></Icon>
+        {#if !expanded}
+            <button
+                type="button"
+                aria-label={placeholder}
+                aria-controls={id}
+                class="absolute inset-0 rounded-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--primary)"
+                onclick={expand}
+            ></button>
+        {/if}
         <input
+            type="search"
+            aria-label={placeholder}
             {id}
             {name}
             {placeholder}

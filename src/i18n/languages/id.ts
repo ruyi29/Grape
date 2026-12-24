@@ -10,6 +10,9 @@ export const id: Translation = {
 	[Key.archiveGroupCategory]: "Berdasarkan kategori",
 	[Key.archiveGroupTag]: "Berdasarkan tag",
 	[Key.search]: "Cari",
+	[Key.searchLoading]: "Mencari…",
+	[Key.searchNoResults]: "Tidak ada hasil.",
+	[Key.searchUnavailable]: "Pencarian sedang tidak tersedia.",
 	[Key.clear]: "Hapus",
 
 	[Key.friends]: "Teman",

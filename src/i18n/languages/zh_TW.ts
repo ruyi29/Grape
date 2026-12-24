@@ -10,6 +10,9 @@ export const zh_TW: Translation = {
 	[Key.archiveGroupCategory]: "依分類",
 	[Key.archiveGroupTag]: "依標籤",
 	[Key.search]: "搜尋",
+	[Key.searchLoading]: "搜尋中…",
+	[Key.searchNoResults]: "找不到結果。",
+	[Key.searchUnavailable]: "目前暫時無法搜尋。",
 	[Key.clear]: "清除",
 
 	[Key.friends]: "友鏈",

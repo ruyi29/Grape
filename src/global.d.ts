@@ -6,17 +6,10 @@ declare global {
 		swup?: Swup;
 		__shironeNavigationBound?: boolean;
 		__shironeSidebarBound?: boolean;
-		pagefind: {
-			search: (query: string) => Promise<{
-				results: Array<{
-					data: () => Promise<SearchResult>;
-				}>;
-			}>;
-		};
 	}
 }
 
-interface SearchResult {
+export interface SearchResult {
 	url: string;
 	meta: {
 		title: string;
