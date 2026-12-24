@@ -6,6 +6,7 @@ declare global {
 		swup?: Swup;
 		__shironeNavigationBound?: boolean;
 		__shironeSidebarBound?: boolean;
+		PagefindHighlight?: new (options: { highlightParam: string }) => unknown;
 	}
 }
 
@@ -32,5 +33,10 @@ export interface SearchResult {
 	locations?: number[];
 	raw_content?: string;
 	raw_url?: string;
-	sub_results?: SearchResult[];
+	sub_results?: Array<{
+		title: string;
+		url: string;
+		excerpt: string;
+		anchor?: { element: string; id: string; text: string; location: number };
+	}>;
 }

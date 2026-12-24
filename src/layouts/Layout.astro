@@ -200,6 +200,38 @@ const hasMonoFont =
 		<Snackbar client:only="svelte"></Snackbar>
 		<slot />
 		<div id="page-height-extend" class="hidden h-[300vh]"></div>
+		<script>
+			import { url } from "@utils/url-utils";
+
+			const pagefindHighlightUrl = url("/pagefind/pagefind-highlight.js");
+			let pagefindHighlightLoader: Promise<unknown> | undefined;
+
+			const highlightSearchMatch = async () => {
+				if (!new URL(window.location.href).searchParams.has("highlight")) return;
+
+				pagefindHighlightLoader ??= import(/* @vite-ignore */ pagefindHighlightUrl).catch((error) => {
+					pagefindHighlightLoader = undefined;
+					throw error;
+				});
+				try {
+					await pagefindHighlightLoader;
+					if (!new URL(window.location.href).searchParams.has("highlight")) return;
+					if (!window.PagefindHighlight) return;
+					new window.PagefindHighlight({ highlightParam: "highlight" });
+					requestAnimationFrame(() => {
+						const match = document.querySelector(".pagefind-highlight");
+						if (!match) return;
+						const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+						match.scrollIntoView({ block: "center", behavior: reducedMotion ? "auto" : "smooth" });
+					});
+				} catch (error) {
+					console.error("Unable to highlight Pagefind search result:", error);
+				}
+			};
+
+			highlightSearchMatch();
+			document.addEventListener("swup:page:view", highlightSearchMatch);
+		</script>
 	</body>
 </html>
 
@@ -225,6 +257,13 @@ const hasMonoFont =
 		body[data-banner-layout="banner"] #main-layout { top: var(--banner-content-top); }
 		body[data-banner-layout="banner"] #top-row { height: calc(var(--banner-stage-height) - 4.5rem); }
 		.navbar-hidden { opacity: 0; transform: translateY(-4rem); }
+	}
+	.pagefind-highlight {
+		border-radius: var(--shape-corner-xs);
+		background: var(--secondary-container);
+		color: var(--on-secondary-container);
+		box-decoration-break: clone;
+		-webkit-box-decoration-break: clone;
 	}
 	@media (min-width: 1024px) {
 		html[data-wallpaper-mode="banner"] body[data-banner-has-desktop="true"] #main-layout { top: var(--banner-content-top); }

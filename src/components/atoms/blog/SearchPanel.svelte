@@ -11,6 +11,7 @@ import Icon from "@iconify/svelte";
 export interface SearchResultItem {
 	url: string;
 	title: string;
+	sectionTitle?: string;
 	excerpt: string;
 }
 
@@ -51,6 +52,9 @@ let {
 				{item.title}
 				<Icon icon="fa6-solid:chevron-right" />
 			</span>
+			{#if item.sectionTitle}
+				<span class="m3-blog-searchpanel__section">{item.sectionTitle}</span>
+			{/if}
 			<span class="m3-blog-searchpanel__excerpt">{@html item.excerpt}</span>
 		</a>
 	{/each}
@@ -145,6 +149,12 @@ let {
 		:global(mark)
 			background: transparent
 			color: var(--primary)
+
+	&__section
+		display: block
+		margin-top: 0.125rem
+		font: var(--m3e-type-label-medium)
+		color: var(--on-surface)
 
 	&__status
 		margin: 0

@@ -9,7 +9,10 @@ import { onMount } from "svelte";
 import type { SearchResult } from "@/global";
 
 interface Pagefind {
-	options: (options: { excerptLength: number }) => Promise<void>;
+	options: (options: {
+		excerptLength: number;
+		highlightParam: string;
+	}) => Promise<void>;
 	search: (query: string) => Promise<{
 		results: Array<{ data: () => Promise<SearchResult> }>;
 	}>;
@@ -24,17 +27,29 @@ let searchStatus: "idle" | "loading" | "empty" | "unavailable" = "idle";
 let currentStatusMessage = "";
 let pagefindPromise: Promise<Pagefind> | undefined;
 
-$: panelResults = result.map((r) => ({
-	url: r.url,
-	title: r.meta.title,
-	excerpt: r.excerpt,
-}));
+$: panelResults = result.flatMap((page) => {
+	const sections = page.sub_results
+		?.filter((section) => section.anchor)
+		.slice(0, 3);
+	if (!sections?.length) {
+		return [{ url: page.url, title: page.meta.title, excerpt: page.excerpt }];
+	}
+	return sections.map((section) => ({
+		url: section.url,
+		title: page.meta.title,
+		sectionTitle: section.title,
+		excerpt: section.excerpt,
+	}));
+});
 
 const loadPagefind = (): Promise<Pagefind> => {
 	const scriptUrl = url("/pagefind/pagefind.js");
 	pagefindPromise ??= import(/* @vite-ignore */ scriptUrl)
 		.then(async (pagefind: Pagefind) => {
-			await pagefind.options({ excerptLength: 20 });
+			await pagefind.options({
+				excerptLength: 20,
+				highlightParam: "highlight",
+			});
 			return pagefind;
 		})
 		.catch((error) => {
@@ -79,7 +94,9 @@ const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 		if (request !== latestRequest) return;
 
 		const response = await pagefind.search(query);
-		const matches = await Promise.all(response.results.map((item) => item.data()));
+		const matches = await Promise.all(
+			response.results.map((item) => item.data()),
+		);
 		if (request !== latestRequest) return;
 
 		result = matches;
@@ -109,9 +126,7 @@ const collapseDesktop = (): void => {
 	setPanelVisibility(false, true);
 };
 
-const resolveStatusMessage = (
-	status: typeof searchStatus,
-): string => {
+const resolveStatusMessage = (status: typeof searchStatus): string => {
 	switch (status) {
 		case "loading":
 			return i18n(I18nKey.searchLoading);
@@ -134,7 +149,9 @@ onMount(() => {
 		result = [];
 		searchStatus = "idle";
 		desktopExpanded = false;
-		document.getElementById("search-panel")?.classList.add("float-panel-closed");
+		document
+			.getElementById("search-panel")
+			?.classList.add("float-panel-closed");
 	};
 
 	document.addEventListener("swup:visit:start", resetForNavigation);
