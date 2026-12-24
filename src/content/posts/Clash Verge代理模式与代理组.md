@@ -6,7 +6,6 @@ tags: [Clash, 网络, 代理]
 category: 网络
 draft: false
 ---
-# Clash Verge 的规则、全局与直连有什么区别
 
 第一次打开 Clash Verge，常会同时看到「规则、全局、直连」几个模式，以及 Default Proxy、Google、OpenAI、Steam 等代理组。它们不是同一层的选项：**模式决定流量如何分配，代理组决定被分配到某组的流量具体走哪里。**
 
