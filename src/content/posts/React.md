@@ -2,8 +2,8 @@
 title: React 学习笔记
 published: 2026-11-30
 description: React 核心语法、组件通信和 Hooks 的学习整理。
-tags: [React]
-category: 前端
+tags: [前端]
+category: 笔记
 draft: false
 ---
 

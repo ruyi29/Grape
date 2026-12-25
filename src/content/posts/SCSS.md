@@ -2,8 +2,8 @@
 title: SCSS 学习笔记
 published: 2026-08-26
 description: SCSS 语法和样式组织方式整理。
-tags: [SCSS]
-category: 前端
+tags: [前端]
+category: 笔记
 draft: false
 ---
 

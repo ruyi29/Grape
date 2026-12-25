@@ -2,8 +2,8 @@
 title: Vue 学习笔记
 published: 2026-08-20
 description: Vue 组件、响应式数据和常用特性的学习整理。
-tags: [Vue]
-category: 前端
+tags: [前端]
+category: 笔记
 draft: false
 ---
 

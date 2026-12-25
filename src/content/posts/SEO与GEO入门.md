@@ -2,8 +2,8 @@
 title: SEO、GEO 与网站收录入门
 published: 2026-12-24
 description: 了解 SEO 与 GEO 的内容优化方法，以及如何统一 www 域名、设置 canonical、站点地图和 robots.txt，帮助搜索引擎发现网站。
-tags: [SEO, GEO, 搜索引擎, AI]
-category: 网站建设
+tags: [网站]
+category: 指南
 draft: false
 ---
 

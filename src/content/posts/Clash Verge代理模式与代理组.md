@@ -2,8 +2,8 @@
 title: Clash Verge 的规则、全局与直连有什么区别
 published: 2026-12-24
 description: 用 Clash Verge 的代理模式和代理组界面，说明规则、全局、直连以及 Default Proxy 等代理组之间的关系。
-tags: [Clash, 网络, 代理]
-category: 网络
+tags: [网络]
+category: 指南
 draft: false
 ---
 
